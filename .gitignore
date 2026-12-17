@@ -25,6 +25,7 @@ err
 .zed
 .vscode
 .DS_store
+.DS_Store
 
 # go-stats-generator artifacts
 midpoint.json
@@ -34,3 +35,31 @@ midpoint.json
 /.scanliterals/*
 /.scratch/*
 *.su3
+
+# Wails v3 desktop artifacts: everything below is regenerated locally by
+# `wails3 build` 
+
+
+# frontend dependencies (package manager: bun)
+node_modules/
+
+# Task runner fingerprint cache + wails3 CLI state
+.task/
+.wails/
+
+/bin/
+
+# Frontend bundle.
+lib/gui/frontend/dist/*
+!lib/gui/frontend/dist/.gitkeep
+
+# TS bindings: regenerated with -clean=true on every build
+lib/gui/frontend/bindings/
+
+# Per-machine mobile/linux/windows artifacts
+build/linux/appimage/build
+build/windows/nsis/MicrosoftEdgeWebview2Setup.exe
+build/ios/xcode/overlay.json
+build/ios/xcode/gen/
+build/android/overlay.json
+build/android/gen/

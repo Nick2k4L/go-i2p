@@ -42,7 +42,7 @@ help_deps:
 build: clean $(EXE)
 
 $(EXE):
-	$(GO) build --tags netgo,osusergo -v -o $(EXE)
+	$(GO) build --tags netgo,osusergo,purego -v -o $(EXE)
 
 clean:
 	$(GO) clean -v
