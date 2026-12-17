@@ -243,3 +243,9 @@ func (e *StandardEmbeddedRouter) IsConfigured() bool {
 	defer e.mu.RUnlock()
 	return e.configured
 }
+
+func (e *StandardEmbeddedRouter) GetRouter() *router.Router {
+	e.mu.RLock()
+	defer e.mu.RUnlock()
+	return e.routerImplementation
+}

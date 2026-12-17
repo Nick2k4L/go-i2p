@@ -44,6 +44,8 @@ type EmbeddedRouter interface {
 	// IsConfigured reports whether Configure has been called successfully.
 	IsConfigured() bool
 
+	GetRouter() *router.Router
+
 	// Run executes the full router lifecycle from configuration to shutdown.
 	// It handles signal registration, network preflight checks, router creation,
 	// startup, and graceful shutdown. This is the recommended entry point for
@@ -57,6 +59,9 @@ type EmbeddedRouter interface {
 type StandardEmbeddedRouter struct {
 	// router is the underlying I2P router instance (interface for testability)
 	router router.Lifecycle
+
+	// actual router...
+	routerImplementation *router.Router
 
 	// cfg stores the router configuration
 	cfg *config.RouterConfig

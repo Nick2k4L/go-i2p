@@ -150,6 +150,10 @@ type Router struct {
 	// per-tick delta of newly stored RouterInfos. Accessed only by the single
 	// NetDB service watchdog goroutine, so it needs no synchronization.
 	lastNetDBAccepted uint64
+
+	// stamp when the router is created.
+	routerCreationTime int64
+
 	// reseedMutex protects concurrent access to isReseeding flag (Lock 3: acquired after sessionMutex if needed)
 	reseedMutex sync.RWMutex
 
@@ -183,6 +187,8 @@ func CreateRouter(cfg *config.RouterConfig) (*Router, error) {
 	if err := initializeRouterComponents(r, cfg); err != nil {
 		return nil, err
 	}
+
+	r.routerCreationTime = time.Now().Unix()
 
 	log.WithField("at", "CreateRouter").Info("startup phase: router created successfully")
 	return r, nil
@@ -586,6 +592,12 @@ func (r *Router) IsReseeding() bool {
 	r.reseedMutex.RLock()
 	defer r.reseedMutex.RUnlock()
 	return r.isReseeding
+}
+
+func (r *Router) GetCreationTime() int64 {
+	r.runMux.RLock()
+	defer r.runMux.RUnlock()
+	return r.routerCreationTime
 }
 
 // ReseedWithContext triggers an explicit NetDB reseed operation and propagates

@@ -43,6 +43,7 @@ func (e *StandardEmbeddedRouter) Configure(cfg *config.RouterConfig) error {
 
 	// Create the router instance with the provided configuration
 	routerInstance, err := router.CreateRouter(cfg)
+
 	if err != nil {
 		log.WithError(err).WithFields(logger.Fields{
 			"at":         "StandardEmbeddedRouter.Configure",
@@ -56,6 +57,7 @@ func (e *StandardEmbeddedRouter) Configure(cfg *config.RouterConfig) error {
 	e.router = routerInstance
 	e.cfg = cfg
 	e.configured = true
+	e.routerImplementation = routerInstance
 
 	log.WithFields(logger.Fields{
 		"at":     "StandardEmbeddedRouter.Configure",
