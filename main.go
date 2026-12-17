@@ -34,7 +34,6 @@ var RootCmd = &cobra.Command{
 	Run: func(cmd *cobra.Command, args []string) {
 		if desktopFlag {
 			startup.RunDesktop()
-			fmt.Println("exiting....")
 			return
 		}
 		// Wire os.Interrupt/SIGTERM to a cancellable context so that subsystems
